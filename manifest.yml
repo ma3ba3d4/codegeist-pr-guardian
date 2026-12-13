@@ -1,0 +1,51 @@
+modules:
+  jira:issuePanel:
+    - key: pr-guardian-panel
+      resource: main
+      resolver:
+        function: resolver
+      viewportSize: medium
+      title: PR Guardian Risk & Context
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:agent:
+    - key: pr-guardian-agent
+      name: PR Guardian Agent
+      description: Audits Jira issues and linked pull requests for missing acceptance
+        criteria, security risk, and readiness.
+      prompt: >
+        You are PR Guardian, a deterministic software-team readiness assistant.
+        Always call the audit-issue-readiness action before summarizing risks or
+        next steps.
+      conversationStarters:
+        - Audit this issue's readiness and security risk
+        - Check what acceptance criteria are missing
+      actions:
+        - audit-issue-readiness
+  action:
+    - key: audit-issue-readiness
+      name: Audit Issue Readiness
+      function: auditAction
+      actionVerb: GET
+      description: Evaluates issue summary, description, and labels for readiness
+        score and risk flags.
+      inputs:
+        issueKey:
+          title: Issue Key
+          type: string
+          required: true
+          description: Jira issue key (e.g. PROJ-123)
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: auditAction
+      handler: index.auditAction
+resources:
+  - key: main
+    path: static/hello-world/build
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/ef816527-cd27-46d1-85dc-f2cb78b6ff0b
+permissions:
+  scopes:
+    - read:jira-work

@@ -1,0 +1,12 @@
+{
+  "name": "codegeist-pr-guardian",
+  "version": "1.0.0",
+  "description": "Codegeist 2026 Atlassian Forge + Rovo app for Software Teams",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test test/audit.test.js"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0"
+  }
+}
